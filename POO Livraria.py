@@ -35,10 +35,10 @@ class Livro:
 
 
 # Lista de livros
-livro1 = Livro("Black Clover", "Yuki Tabata", 192)
-livro2 = Livro("Jujutsu Kaisen", "Mariana Oliveira", 192)
-livro3 = Livro("Bleach", "Tite Kubo", 192)
-livro4 = Livro("Bungou Stray Dogs", "Kafka Asagiri", 196)
+livro1 = Livro("All Tomorrows", "Miguel Madeira", 192)
+livro2 = Livro("The Freddy Files", "Kenny Madeira", 192)
+livro3 = Livro("Five Night's at Freddy's", "Scott Cawthon", 192)
+livro4 = Livro("The Legend of Zelda", "Link", 196)
 
 
 livros = [livro1, livro2, livro3, livro4]
@@ -70,6 +70,10 @@ class Usuario:
             self.emprestados.remove(livro)
         else:
             print("Este livro não pertence aos seus empréstimos.")
+
+
+
+
 # Classe Aluno
 class Aluno(Usuario):
     def __init__(self, nome):
@@ -182,3 +186,72 @@ while True:
                 print("Livro não encontrado!")
         else:
             print("Usuário não encontrado!")
+
+
+    # DEVOLVER LIVRO
+    elif opcao == "5":
+
+
+        if not usuarios:
+            print("Não existem usuários cadastrados!")
+            continue
+
+
+        print("\n--- USUÁRIOS CADASTRADOS ---")
+
+
+        for i, usuario in enumerate(usuarios):
+            print(f"{i + 1} - {usuario.nome}")
+
+
+        escolha_usuario = int(input("Escolha o usuário: "))
+
+
+        if 1 <= escolha_usuario <= len(usuarios):
+            usuario = usuarios[escolha_usuario - 1]
+
+
+            if not usuario.emprestados:
+                print("Este usuário não possui livros emprestados!")
+                continue
+
+
+            print("\n--- LIVROS EMPRESTADOS ---")
+
+
+            for i, livro in enumerate(usuario.emprestados):
+                print(f"{i + 1} - {livro.titulo}")
+
+
+            escolha = int(input("Digite o número do livro: "))
+
+
+            if 1 <= escolha <= len(usuario.emprestados):
+                livro = usuario.emprestados[escolha - 1]
+                usuario.devolver_livro(livro)
+            else:
+                print("Livro não encontrado!")
+        else:
+            print("Usuário não encontrado!")
+
+
+    # VER USUÁRIOS
+    elif opcao == "6":
+        if not usuarios:
+            print("Nenhum usuário cadastrado!")
+        else:
+            for usuario in usuarios:
+                print(f"\nNome: {usuario.nome}")
+                print(f"Tipo: {type(usuario).__name__}")
+                print(f"Limite: {usuario.limite}")
+                print(f"Livros emprestados: {len(usuario.emprestados)}")
+
+
+    # SAIR
+    elif opcao == "7":
+        print("Obrigado por utilizar o programa!")
+        break
+
+
+    else:
+        print("Opção inválida!")
