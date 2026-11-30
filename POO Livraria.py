@@ -1,0 +1,72 @@
+class Livro:
+    def __init__(self, titulo, autor, paginas):
+        self.titulo = titulo
+        self.autor = autor
+        self.paginas = paginas
+        self.disponivel = "Sim"
+
+
+    def descricao(self):
+        print("\n--- Descrição do Livro ---")
+        print(f"Título: {self.titulo}")
+        print(f"Autor: {self.autor}")
+        print(f"Páginas: {self.paginas}")
+        print(f"Disponível: {self.disponivel}")
+
+
+    def emprestar(self):
+        if self.disponivel == "Sim":
+            self.disponivel = "Não"
+            print("Livro emprestado com sucesso!")
+            return True
+        else:
+            print("Livro não está disponível.")
+            return False
+
+
+    def devolver(self):
+        if self.disponivel == "Não":
+            self.disponivel = "Sim"
+            print("Livro devolvido com sucesso!")
+        else:
+            print("O livro já está disponível.")
+
+
+
+
+# Lista de livros
+livro1 = Livro("Black Clover", "Yuki Tabata", 192)
+livro2 = Livro("Jujutsu Kaisen", "Mariana Oliveira", 192)
+livro3 = Livro("Bleach", "Tite Kubo", 192)
+livro4 = Livro("Bungou Stray Dogs", "Kafka Asagiri", 196)
+
+
+livros = [livro1, livro2, livro3, livro4]
+
+
+
+
+# Classe Usuario
+class Usuario:
+    def __init__(self, nome):
+        self.nome = nome
+        self.limite = 1
+        self.emprestados = []
+
+
+    def pegar_livro(self, livro):
+        if len(self.emprestados) >= self.limite:
+            print(f"{self.nome} atingiu o limite de {self.limite} livros!")
+            return
+
+
+        if livro.emprestar():
+            self.emprestados.append(livro)
+
+
+    def devolver_livro(self, livro):
+        if livro in self.emprestados:
+            livro.devolver()
+            self.emprestados.remove(livro)
+        else:
+            print("Este livro não pertence aos seus empréstimos.")
