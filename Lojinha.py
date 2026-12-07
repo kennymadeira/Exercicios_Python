@@ -87,8 +87,13 @@ class ProdutoEletronico(Produto):
     def set_garantia_meses(self, meses):
         if meses >= 0:
             self.__garantia = meses
-            print(f"Esse produto tem: {self.get__garantia} de garantia")
+            print(f"Esse produto tem: {self.get_garantia_meses()} de garantia")
         else:
             print("Garantia invalida")
 
+    def exibir(self):
+        super().exibir()
+        print(f"garantia: {self.get_garantia_meses()} meses")
+
 produtoE = ProdutoEletronico("Pokebola", 200, 5, 3)
+produtoE.exibir
